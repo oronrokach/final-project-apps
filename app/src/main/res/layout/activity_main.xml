@@ -1,85 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".MainActivity"
-    android:backgroundTint="@color/white"
-    >
+    android:background="#F5F5F5"
+    tools:context=".controllers.MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:text="LOGIN"
-        android:textSize="40dp"
-        android:layout_marginTop="40dp"
-        android:fontFamily="sans-serif-black"
-        />
+        android:layout_centerInParent="true"
+        android:orientation="vertical"
+        android:padding="32dp">
 
 
-    <EditText
-        android:id="@+id/emailLogin"
-        android:layout_width="350dp"
-        android:layout_height="50dp"
-        android:background="@drawable/edit_text_background"
-        android:layout_gravity="center"
-        android:hint="  ✉️  Email"
-        android:inputType="textEmailAddress"
-        android:layout_marginBottom="10dp"
-        android:layout_marginTop="40dp"
-        />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="CookBook"
+            android:textSize="34sp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="#212121"
+            android:letterSpacing="0.05"
+            android:layout_marginBottom="8dp"/>
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Welcome back, Chef!"
+            android:textSize="16sp"
+            android:textColor="#757575"
+            android:layout_marginBottom="48dp" />
 
-    <EditText
-        android:id="@+id/passwordLogin"
-        android:layout_width="350dp"
-        android:layout_height="50dp"
-        android:background="@drawable/edit_text_background"
-        android:layout_gravity="center"
-        android:hint="  🔒  ••••••••"
-        android:inputType="textPassword"
-        android:layout_marginBottom="10dp"
-        android:layout_marginTop="5dp"
-        />
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#FFFFFF">
 
-    <Button
-        android:id="@+id/LoginLogin"
-        android:layout_width="350dp"
-        android:layout_height="50dp"
-        android:textColorHint="@color/white"
-        android:hint="LOGIN"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:background="@drawable/button_background"
-        android:layout_marginTop="40dp"
-        />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:text="Not a member?"
-        android:textSize="20dp"
-        android:layout_marginTop="40dp"
-        android:fontFamily="sans-serif-black"
-        />
+                <EditText
+                    android:id="@+id/emailLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Email Address"
+                    android:drawableStart="@android:drawable/sym_action_email"
+                    android:drawablePadding="12dp"
+                    android:inputType="textEmailAddress"
+                    android:layout_marginBottom="16dp"
+                    android:paddingStart="4dp"/>
 
-    <Button
-        android:id="@+id/signUpLogin"
-        android:layout_width="350dp"
-        android:layout_height="50dp"
-        android:textColorHint="@color/white"
-        android:hint="SIGN UP"
-        android:layout_gravity="center"
-        android:gravity="center"
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E0E0E0"
+                    android:layout_marginBottom="16dp"/>
 
-        android:background="@drawable/button_background"
-        android:layout_marginTop="10dp"
-        />
+                <EditText
+                    android:id="@+id/passwordLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Password"
+                    android:drawableStart="@android:drawable/ic_lock_idle_lock"
+                    android:drawablePadding="12dp"
+                    android:inputType="textPassword"
+                    android:paddingStart="4dp"/>
 
-</LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <Button
+            android:id="@+id/LoginLogin"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="32dp"
+            android:backgroundTint="#FF7043"
+            android:text="LOG IN"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            app:cornerRadius="28dp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center"
+            android:layout_marginTop="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Don't have an account?"
+                android:textColor="#757575" />
+
+            <Button
+                android:id="@+id/signUpLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" Sign Up"
+                android:textStyle="bold"
+                android:background="@android:color/transparent"
+
+                android:textColor="#FF7043"
+                android:padding="0dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</RelativeLayout>

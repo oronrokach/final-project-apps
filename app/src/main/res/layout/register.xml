@@ -1,121 +1,160 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="340dp"
     android:layout_height="wrap_content"
-    android:background="@drawable/register_background"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:layout_gravity="center"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="12dp"
+    app:cardBackgroundColor="#FFFFFF">
 
-
-    <ImageView
-        android:id="@+id/logoImageView"
-
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-
-        android:layout_gravity="center"
-
-        android:src="@drawable/regimag"
-        />
-
-
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
 
-        android:layout_gravity="center"
-        android:gravity="center"
+        <TextView
+            android:id="@+id/text1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="New Account"
+            android:textSize="28sp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="#FF7043"
+            android:layout_marginBottom="8dp"/>
 
-        android:text="SIGN UP"
-        android:textSize="40dp"
+        <TextView
+            android:id="@+id/text2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Join our cooking community"
+            android:textSize="14sp"
+            android:textColor="#757575"
+            android:layout_marginBottom="24dp"/>
 
-        android:layout_marginTop="10dp"
-        android:fontFamily="sans-serif-black"
-        />
+        <FrameLayout
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:layout_marginBottom="24dp">
 
-    <EditText
-        android:id="@+id/FullNameRegister"
-        android:layout_width="350dp"
-        android:layout_height="50dp"
-
-        android:background="@drawable/edit_text_background"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:inputType="textPersonName"
-        android:hint="  👤  Full Name"
-
-        android:layout_marginTop="40dp"
-        />
-
-    <EditText
-        android:id="@+id/emailRegister"
-        android:layout_width="350dp"
-        android:layout_height="50dp"
-        android:layout_gravity="center"
-
-        android:layout_marginTop="10dp"
-        android:background="@drawable/edit_text_background"
-        android:gravity="center"
-        android:hint="  ✉️  Email"
-
-        android:inputType="textEmailAddress" />
-
-    <EditText
-        android:id="@+id/passwordRegister"
-        android:layout_width="350dp"
-        android:layout_height="50dp"
-        android:gravity="center"
-
-        android:inputType="textPassword"
-        android:background="@drawable/edit_text_background"
-        android:layout_gravity="center"
-
-        android:hint="  🔒  ••••••••"
-
-        android:layout_marginTop="10dp"
-        />
+            <ImageButton
+                android:id="@+id/imageButtonProfile"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/image_button_border"
+                android:src="@drawable/ic_add_a_photo"
+                android:scaleType="centerCrop"
+                android:contentDescription="Select profile picture" />
+        </FrameLayout>
 
 
-    <EditText
-        android:id="@+id/BirthDateRegister"
-        android:layout_width="350dp"
-        android:layout_height="50dp"
-        android:gravity="center"
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#FFFFFF">
 
-        android:background="@drawable/edit_text_background"
-        android:layout_gravity="center"
-        android:inputType="date"
-        android:hint="  🗓️  BirthDate"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
 
-        android:layout_marginTop="10dp"
-        />
+                <EditText
+                    android:id="@+id/FullNameRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Full Name"
+                    android:drawableStart="@android:drawable/ic_menu_edit"
+                    android:drawablePadding="12dp"
+                    android:layout_marginBottom="16dp"
+                    android:inputType="textPersonName"
+                    android:paddingStart="4dp"/>
 
-        <EditText
-            android:id="@+id/PhoneNumberRegister"
-            android:layout_width="350dp"
-            android:layout_height="50dp"
-            android:gravity="center"
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E0E0E0"
+                    android:layout_marginBottom="16dp"/>
 
-            android:background="@drawable/edit_text_background"
-            android:layout_gravity="center"
-            android:inputType="phone"
-            android:hint="  ☎️  Phone Number"
+                <EditText
+                    android:id="@+id/emailRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Email Address"
+                    android:drawableStart="@android:drawable/ic_dialog_email"
+                    android:drawablePadding="12dp"
+                    android:inputType="textEmailAddress"
+                    android:paddingStart="4dp"/>
 
-            android:layout_marginTop="10dp"
-            />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E0E0E0"
+                    android:layout_marginBottom="16dp"/>
+
+                <EditText
+                    android:id="@+id/passwordRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Password"
+                    android:drawableStart="@android:drawable/ic_lock_idle_lock"
+                    android:drawablePadding="12dp"
+                    android:inputType="textPassword"
+                    android:paddingStart="4dp"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E0E0E0"
+                    android:layout_marginBottom="16dp"/>
+
+                <EditText
+                    android:id="@+id/BirthDateRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Birth Date"
+                    android:drawableStart="@android:drawable/ic_menu_my_calendar"
+                    android:drawablePadding="12dp"
+                    android:paddingStart="4dp"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E0E0E0"
+                    android:layout_marginBottom="16dp"/>
+
+                <EditText
+                    android:id="@+id/PhoneNumberRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Phone Number"
+                    android:drawableStart="@android:drawable/ic_menu_call"
+                    android:drawablePadding="12dp"
+                    android:inputType="phone"
+                    android:paddingStart="4dp"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
         <Button
             android:id="@+id/signUpRegister"
-
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
+            android:layout_marginTop="32dp"
+            android:text="Create Account"
+            android:textStyle="bold"
+            android:backgroundTint="#FF7043"
+            android:textColor="#FFFFFF"
+            app:cornerRadius="28dp"/>
 
-            android:layout_gravity="bottom"
-            android:background="@drawable/button_background"
-            android:text="Sign Up"
-
-            android:layout_marginTop="20dp"
-            android:textColor="@color/white" />
-
-</LinearLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
