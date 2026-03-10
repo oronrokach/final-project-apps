@@ -6,6 +6,9 @@
 
     <uses-permission android:name="android.permission.CAMERA" />
 
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -16,9 +19,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FinalProject"
         tools:targetApi="31">
-        <activity
-            android:name=".controllers.AiCameraActivity"
-            android:exported="false" />
         <activity
             android:name=".controllers.EditRecipe"
             android:exported="false" />
@@ -55,6 +55,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <receiver
+            android:name=".receivers.NotificationReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.example.finalproject.DAILY_NOTIFICATION" />
+            </intent-filter>
+        </receiver>
 
         <service android:name=".utils.MusicService" />
     </application>

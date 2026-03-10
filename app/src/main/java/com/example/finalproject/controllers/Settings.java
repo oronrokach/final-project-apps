@@ -138,6 +138,9 @@ public class Settings extends AppCompatActivity implements View.OnClickListener,
             editor.putBoolean(IS_LOGGED_IN, false);
             editor.apply();
 
+            //cancel the alarm
+            com.example.finalproject.utils.AlarmHelper.cancelDaily(Settings.this);
+
             // 3. Go back to the Login screen (MainActivity)
             Intent intent = new Intent(this, MainActivity.class);
             startActivity(intent);

@@ -66,6 +66,23 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // create Notification Channel
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            android.app.NotificationChannel channel = new android.app.NotificationChannel(
+                    "DailyRecipeChannel",
+                    "Daily Recipe Notifications",
+                    android.app.NotificationManager.IMPORTANCE_HIGH
+            );
+            channel.setDescription("Notifications for daily recipe updates");
+            android.app.NotificationManager notificationManager = getSystemService(android.app.NotificationManager.class);
+            if (notificationManager != null) {
+                notificationManager.createNotificationChannel(channel);
+            }
+        }
+
+
+
+
         // Start the Auth tool
         authRepository = AuthRepository.getInstance();
         // Load the local memory (SharedPreferences)
@@ -134,6 +151,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 editor.putBoolean(IS_LOGGED_IN, true);
                 editor.putString(USER_UID, uid);
                 editor.apply();
+
+                //add alarm to 8 on the morning
+                com.example.finalproject.utils.AlarmHelper.scheduleDaily(MainActivity.this, 8, 0);
 
                 Toast.makeText(MainActivity.this, "Login success", Toast.LENGTH_SHORT).show();
                 startActivity(new Intent(MainActivity.this, HomePage.class));
